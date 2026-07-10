@@ -1,0 +1,693 @@
+<!doctype html>
+
+<html class="light" dir="rtl" lang="ar">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        vertical-align: middle;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .ai-border-gradient {
+        border-inline-start: 2px solid #006a61;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #e0e3e5;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #75777d;
+      }
+      [dir="rtl"] .material-symbols-outlined.mirror-rtl {
+        transform: scaleX(-1);
+      }
+    </style>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-container": "#8590a6",
+              surface: "#f7f9fb",
+              "tertiary-container": "#18008f",
+              "on-surface": "#191c1e",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-highest": "#e0e3e5",
+              "inverse-primary": "#bcc7de",
+              "surface-tint": "#545f73",
+              "on-surface-variant": "#45474c",
+              "on-tertiary-fixed-variant": "#3323cc",
+              "surface-container-low": "#f2f4f6",
+              "on-tertiary-container": "#8481ff",
+              secondary: "#006a61",
+              "surface-variant": "#e0e3e5",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#d8e3fb",
+              "surface-bright": "#f7f9fb",
+              "inverse-on-surface": "#eff1f3",
+              "surface-dim": "#d8dadc",
+              "on-primary": "#ffffff",
+              background: "#f7f9fb",
+              "surface-container-high": "#e6e8ea",
+              "primary-container": "#1e293b",
+              "surface-container": "#eceef0",
+              error: "#ba1a1a",
+              "tertiary-fixed-dim": "#c3c0ff",
+              "outline-variant": "#c5c6cd",
+              primary: "#091426",
+              outline: "#75777d",
+              "on-primary-fixed": "#111c2d",
+              "secondary-fixed": "#89f5e7",
+              "on-error": "#ffffff",
+              "on-tertiary-fixed": "#0f0069",
+              "on-primary-fixed-variant": "#3c475a",
+              "on-secondary-fixed": "#00201d",
+              "on-secondary-container": "#006f66",
+              "secondary-fixed-dim": "#6bd8cb",
+              "on-error-container": "#93000a",
+              "tertiary-fixed": "#e2dfff",
+              "on-background": "#191c1e",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#005049",
+              "on-secondary": "#ffffff",
+              "inverse-surface": "#2d3133",
+              "primary-fixed-dim": "#bcc7de",
+              "secondary-container": "#86f2e4",
+              tertiary: "#0a0054",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              unit: "8px",
+              "margin-mobile": "16px",
+              "container-max": "1440px",
+              "margin-desktop": "40px",
+              gutter: "24px",
+            },
+            fontFamily: {
+              "label-sm": ["JetBrains Mono"],
+              "arabic-body": ["IBM Plex Sans Arabic"],
+              "body-md": ["IBM Plex Sans"],
+              "body-lg": ["IBM Plex Sans"],
+              "headline-lg": ["IBM Plex Sans"],
+              "title-md": ["IBM Plex Sans"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-background font-body-md text-on-surface overflow-hidden">
+    <!-- Main Shell -->
+    <div class="flex h-screen w-full relative overflow-hidden">
+      <!-- Sidebar (SideNavBar) -->
+      <aside
+        class="fixed h-full w-[280px] start-0 bg-surface flex flex-col p-4 border-e border-outline-variant z-20"
+      >
+        <div class="flex items-center gap-3 mb-8 px-2">
+          <div
+            class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg"
+          >
+            <span
+              class="material-symbols-outlined text-white"
+              style="font-variation-settings: &quot;FILL&quot; 1"
+              >auto_stories</span
+            >
+          </div>
+          <div>
+            <h1 class="font-headline-lg text-title-md font-bold text-primary">
+              Lisan AI
+            </h1>
+            <p class="text-xs text-on-surface-variant">
+              Arabic Philology Suite
+            </p>
+          </div>
+        </div>
+        <button
+          class="flex items-center justify-center gap-2 w-full py-3 mb-6 bg-secondary-container text-on-secondary-container rounded-lg font-bold transition-transform active:scale-95"
+        >
+          <span class="material-symbols-outlined">add_comment</span>
+          <span class="font-arabic-body">محادثة جديدة</span>
+        </button>
+        <nav class="flex-1 space-y-1 overflow-y-auto">
+          <div
+            class="px-2 py-1 mb-2 text-xs font-bold text-outline uppercase tracking-wider"
+          >
+            سجل المحادثات
+          </div>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-container-high text-on-secondary-container font-medium transition-all"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-[20px]">history</span>
+            <span class="truncate font-arabic-body"
+              >تحليل سورة النحل - الآية 112</span
+            >
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-[20px]"
+              >folder_special</span
+            >
+            <span class="truncate font-arabic-body">الأوزان الصرفية</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all"
+            href="#"
+          >
+            <span class="material-symbols-outlined text-[20px]">history</span>
+            <span class="truncate font-arabic-body">قواعد النحو الكوفي</span>
+          </a>
+        </nav>
+        <div class="mt-auto space-y-2 pt-4 border-t border-outline-variant">
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all"
+            href="#"
+          >
+            <span class="material-symbols-outlined">help_outline</span>
+            <span class="font-arabic-body">المساعدة</span>
+          </a>
+          <a
+            class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all"
+            href="#"
+          >
+            <span class="material-symbols-outlined">shield</span>
+            <span class="font-arabic-body">الخصوصية</span>
+          </a>
+          <div
+            class="p-3 bg-primary-container rounded-xl text-white mt-4 relative overflow-hidden group"
+          >
+            <div class="relative z-10">
+              <p class="text-xs font-bold opacity-70 mb-1">PRO PLAN</p>
+              <p class="text-sm font-semibold mb-2">Upgrade to Pro</p>
+              <button
+                class="text-xs bg-white/10 hover:bg-white/20 transition-colors px-3 py-1.5 rounded-md backdrop-blur-md"
+              >
+                Learn More
+              </button>
+            </div>
+            <div
+              class="absolute -right-4 -bottom-4 w-16 h-16 bg-secondary opacity-20 blur-2xl group-hover:scale-150 transition-transform"
+            ></div>
+          </div>
+        </div>
+      </aside>
+      <!-- Main Content Canvas -->
+      <main class="flex-1 flex flex-col ms-[280px] h-full relative">
+        <!-- TopAppBar -->
+        <header
+          class="h-16 flex items-center justify-between px-margin-desktop bg-surface-bright border-b border-outline-variant z-10"
+        >
+          <div class="flex items-center gap-4">
+            <div class="relative group">
+              <button
+                class="flex items-center gap-2 px-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-sm font-medium hover:bg-surface-container-high transition-all"
+              >
+                <span class="material-symbols-outlined text-[18px]"
+                  >neurology</span
+                >
+                <span class="font-arabic-body"
+                  >اختر النموذج: <strong>التحليل اللغوي</strong></span
+                >
+                <span class="material-symbols-outlined text-[18px]"
+                  >expand_more</span
+                >
+              </button>
+              <!-- Dropdown Shadow -->
+              <div
+                class="absolute top-full start-0 mt-2 w-56 bg-white border border-outline-variant rounded-xl shadow-xl opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all"
+              >
+                <ul class="p-2 space-y-1">
+                  <li
+                    class="px-3 py-2 hover:bg-surface-container-low rounded-lg cursor-pointer flex flex-col"
+                  >
+                    <span class="font-arabic-body text-sm font-bold"
+                      >النحو والصرف (Grammar)</span
+                    >
+                    <span class="text-[10px] font-label-sm text-outline"
+                      >Model v4.2 - Accurate</span
+                    >
+                  </li>
+                  <li
+                    class="px-3 py-2 bg-secondary-container/30 text-on-secondary-container rounded-lg cursor-pointer flex flex-col"
+                  >
+                    <span class="font-arabic-body text-sm font-bold"
+                      >علم فقه اللغة (Philology)</span
+                    >
+                    <span class="text-[10px] font-label-sm text-secondary"
+                      >Model v3.1 - Academic</span
+                    >
+                  </li>
+                  <li
+                    class="px-3 py-2 hover:bg-surface-container-low rounded-lg cursor-pointer flex flex-col"
+                  >
+                    <span class="font-arabic-body text-sm font-bold"
+                      >العروض والشعر (Poetry)</span
+                    >
+                    <span class="text-[10px] font-label-sm text-outline"
+                      >Model v1.0 - Meter analysis</span
+                    >
+                  </li>
+                  <li
+                    class="px-3 py-2 hover:bg-surface-container-low rounded-lg cursor-pointer flex flex-col"
+                  >
+                    <span class="font-arabic-body text-sm font-bold"
+                      >العربية المعاصرة (Modern Standard)</span
+                    >
+                    <span class="text-[10px] font-label-sm text-outline"
+                      >LLM-Hybrid</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-6">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-arabic-body text-on-surface-variant"
+                >الوضع الخفي</span
+              >
+              <button
+                class="w-10 h-5 bg-outline-variant rounded-full relative transition-colors"
+                onclick="this.classList.toggle('bg-secondary')"
+              >
+                <div
+                  class="absolute top-1 start-1 w-3 h-3 bg-white rounded-full transition-all peer-checked:translate-x-5"
+                ></div>
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span
+                class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary"
+                >settings</span
+              >
+              <span
+                class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary"
+                >help</span
+              >
+            </div>
+            <div
+              class="w-9 h-9 rounded-full bg-slate-200 overflow-hidden ring-2 ring-surface border border-outline-variant cursor-pointer"
+            >
+              <img
+                class="w-full h-full object-cover"
+                data-alt="A professional headshot of a middle-aged academic man with glasses, smiling subtly, wearing a charcoal grey suit. The lighting is soft and studio-quality, against a clean off-white background. The style is professional and corporate, matching a high-end research facility aesthetic."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-VtMxw-ew5wJmVZAPA2c4nVnlatKH_QoInSJulbWQnlnDK5D_8JjOCa20zuT-ojeyD1BgXspAzU9w6yusx8H_4eTZM3STmVmPpIi8OuF-T4WX0U9qAApoFKlqc7LBFrNdmD1HOKqGnZ_8NJxjfmmJ7VLEw48c49EJ1cMfj8fmoIgp_u1lc-OxKHzCtyiNVZsvqKQY6hBfeYXl67MyDbuN-e5GY3e_GHc3y8ybm4_0YU4AQtipHCcjR0hAMfv8sFWwfL8fouL9HPxM"
+              />
+            </div>
+          </div>
+        </header>
+        <!-- Chat Area -->
+        <section
+          class="flex-1 overflow-y-auto p-margin-desktop space-y-8 bg-surface-bright/50"
+        >
+          <div class="max-w-container-max mx-auto space-y-8">
+            <!-- User Message -->
+            <div class="flex justify-start flex-row-reverse gap-4">
+              <div
+                class="w-10 h-10 rounded-full bg-primary-fixed flex-shrink-0 flex items-center justify-center"
+              >
+                <span class="material-symbols-outlined text-primary"
+                  >person</span
+                >
+              </div>
+              <div
+                class="max-w-2xl px-6 py-4 bg-white border border-outline-variant rounded-2xl rounded-tr-none shadow-sm"
+              >
+                <p class="font-arabic-body text-lg leading-relaxed text-right">
+                  ضرب الله مثلاً قرية كانت آمنة مطمئنة
+                </p>
+              </div>
+            </div>
+            <!-- AI Analysis Response -->
+            <div class="flex gap-4">
+              <div
+                class="w-10 h-10 rounded-full bg-secondary flex-shrink-0 flex items-center justify-center"
+              >
+                <span
+                  class="material-symbols-outlined text-white"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >auto_awesome</span
+                >
+              </div>
+              <div
+                class="flex-1 max-w-4xl glass-panel border border-outline-variant rounded-2xl rounded-tl-none ai-border-gradient overflow-hidden"
+              >
+                <!-- Tabs -->
+                <div
+                  class="flex border-b border-outline-variant bg-surface-container-low/50"
+                >
+                  <button
+                    class="px-6 py-3 font-arabic-body text-sm font-bold border-b-2 border-secondary text-secondary"
+                  >
+                    التحليل العام
+                  </button>
+                  <button
+                    class="px-6 py-3 font-arabic-body text-sm text-outline hover:text-on-surface transition-colors"
+                  >
+                    الإعراب التفصيلي
+                  </button>
+                  <button
+                    class="px-6 py-3 font-arabic-body text-sm text-outline hover:text-on-surface transition-colors"
+                  >
+                    معاني المفردات
+                  </button>
+                </div>
+                <!-- Tab Content -->
+                <div class="p-6">
+                  <!-- Syntax Breakdown Section -->
+                  <div class="mb-8">
+                    <h3
+                      class="font-arabic-body font-bold text-primary mb-4 flex items-center gap-2"
+                    >
+                      <span class="material-symbols-outlined text-secondary"
+                        >reorder</span
+                      >
+                      تفكيك الجملة إعرابياً
+                    </h3>
+                    <div class="flex flex-wrap gap-2 dir-rtl">
+                      <div class="group relative cursor-help">
+                        <span
+                          class="px-3 py-1.5 bg-secondary/10 border border-secondary/20 rounded-md font-arabic-body font-medium text-secondary"
+                          >ضَرَبَ</span
+                        >
+                        <div
+                          class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-primary text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20"
+                        >
+                          فعل ماض مبني على الفتح
+                        </div>
+                      </div>
+                      <div class="group relative cursor-help">
+                        <span
+                          class="px-3 py-1.5 bg-blue-100 border border-blue-200 rounded-md font-arabic-body font-medium text-blue-800"
+                          >اللهُ</span
+                        >
+                        <div
+                          class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-primary text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20"
+                        >
+                          لفظ الجلالة، فاعل مرفوع بالضمة
+                        </div>
+                      </div>
+                      <div class="group relative cursor-help">
+                        <span
+                          class="px-3 py-1.5 bg-amber-100 border border-amber-200 rounded-md font-arabic-body font-medium text-amber-800"
+                          >مَثَلاً</span
+                        >
+                        <div
+                          class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-primary text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20"
+                        >
+                          مفعول به أول منصوب بالفتحة
+                        </div>
+                      </div>
+                      <div class="group relative cursor-help">
+                        <span
+                          class="px-3 py-1.5 bg-purple-100 border border-purple-200 rounded-md font-arabic-body font-medium text-purple-800"
+                          >قَرْيَةً</span
+                        >
+                        <div
+                          class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-primary text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20"
+                        >
+                          بدل من مثلاً أو مفعول به ثانٍ
+                        </div>
+                      </div>
+                      <div class="group relative cursor-help">
+                        <span
+                          class="px-3 py-1.5 bg-emerald-100 border border-emerald-200 rounded-md font-arabic-body font-medium text-emerald-800"
+                          >كَانَتْ</span
+                        >
+                        <div
+                          class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-primary text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20"
+                        >
+                          فعل ماض ناقص، والتاء للتأنيث
+                        </div>
+                      </div>
+                      <div class="group relative cursor-help">
+                        <span
+                          class="px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-md font-arabic-body font-medium text-slate-800"
+                          >آمِنَةً</span
+                        >
+                        <div
+                          class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-primary text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20"
+                        >
+                          خبر كان منصوب بالفتحة
+                        </div>
+                      </div>
+                      <div class="group relative cursor-help">
+                        <span
+                          class="px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-md font-arabic-body font-medium text-slate-800"
+                          >مُطْمَئِنَّةً</span
+                        >
+                        <div
+                          class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-48 p-2 bg-primary text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20"
+                        >
+                          خبر ثان لكان منصوب
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Definitions Section -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div
+                      class="p-4 bg-surface rounded-xl border border-outline-variant hover:border-secondary transition-colors"
+                    >
+                      <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-arabic-body font-bold text-primary">
+                          قَرْيَة
+                        </h4>
+                        <span
+                          class="px-2 py-0.5 bg-white border border-outline-variant text-[10px] font-label-sm rounded uppercase"
+                          >Noun</span
+                        >
+                      </div>
+                      <p
+                        class="text-sm font-arabic-body text-on-surface-variant mb-2"
+                      >
+                        اسم يُطلق على مجمع المساكن، والمراد هنا أهل القرية.
+                      </p>
+                      <div
+                        class="flex items-center gap-2 text-[10px] font-label-sm text-secondary"
+                      >
+                        <span class="material-symbols-outlined text-sm"
+                          >psychology_alt</span
+                        >
+                        الجذر: ق ر ي
+                      </div>
+                    </div>
+                    <div
+                      class="p-4 bg-surface rounded-xl border border-outline-variant hover:border-secondary transition-colors"
+                    >
+                      <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-arabic-body font-bold text-primary">
+                          مُطْمَئِنَّة
+                        </h4>
+                        <span
+                          class="px-2 py-0.5 bg-white border border-outline-variant text-[10px] font-label-sm rounded uppercase"
+                          >Adjective</span
+                        >
+                      </div>
+                      <p
+                        class="text-sm font-arabic-body text-on-surface-variant mb-2"
+                      >
+                        من الاطمئنان، وهو السكون والاستقرار وعدم الانزعاج.
+                      </p>
+                      <div
+                        class="flex items-center gap-2 text-[10px] font-label-sm text-secondary"
+                      >
+                        <span class="material-symbols-outlined text-sm"
+                          >psychology_alt</span
+                        >
+                        الجذر: ط م ن
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Metadata Footer -->
+                  <div
+                    class="mt-8 flex items-center justify-between pt-4 border-t border-outline-variant/50"
+                  >
+                    <div
+                      class="flex items-center gap-4 text-[11px] font-label-sm text-outline"
+                    >
+                      <span class="flex items-center gap-1"
+                        ><span class="material-symbols-outlined text-sm"
+                          >timer</span
+                        >
+                        1.2s processing</span
+                      >
+                      <span class="flex items-center gap-1"
+                        ><span class="material-symbols-outlined text-sm"
+                          >verified</span
+                        >
+                        Confidence: 98.4%</span
+                      >
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button
+                        class="p-1.5 hover:bg-surface-container-high rounded-md transition-colors"
+                      >
+                        <span class="material-symbols-outlined text-[18px]"
+                          >content_copy</span
+                        >
+                      </button>
+                      <button
+                        class="p-1.5 hover:bg-surface-container-high rounded-md transition-colors"
+                      >
+                        <span class="material-symbols-outlined text-[18px]"
+                          >thumb_up</span
+                        >
+                      </button>
+                      <button
+                        class="p-1.5 hover:bg-surface-container-high rounded-md transition-colors"
+                      >
+                        <span class="material-symbols-outlined text-[18px]"
+                          >share</span
+                        >
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- AI Status Indicator (Placeholder for interaction) -->
+            <div class="flex items-center gap-3 ps-14 opacity-50">
+              <div class="flex gap-1">
+                <span
+                  class="w-1.5 h-1.5 bg-secondary rounded-full animate-bounce"
+                ></span>
+                <span
+                  class="w-1.5 h-1.5 bg-secondary rounded-full animate-bounce"
+                  style="animation-delay: 0.2s"
+                ></span>
+                <span
+                  class="w-1.5 h-1.5 bg-secondary rounded-full animate-bounce"
+                  style="animation-delay: 0.4s"
+                ></span>
+              </div>
+              <span
+                class="text-xs font-label-sm text-secondary uppercase tracking-widest"
+                >Analyzing additional context...</span
+              >
+            </div>
+          </div>
+        </section>
+        <!-- Input Area -->
+        <div class="p-6 bg-surface-bright border-t border-outline-variant">
+          <div class="max-w-4xl mx-auto relative">
+            <div
+              class="bg-white border border-outline-variant rounded-2xl shadow-lg focus-within:ring-2 focus-within:ring-secondary/20 focus-within:border-secondary transition-all overflow-hidden"
+            >
+              <textarea
+                class="w-full bg-transparent border-none focus:ring-0 p-4 min-h-[120px] font-arabic-body text-lg resize-none"
+                dir="rtl"
+                placeholder="أدخل النص العربي للتحليل اللغوي..."
+              ></textarea>
+              <div
+                class="flex items-center justify-between px-4 py-3 bg-surface-container-lowest border-t border-outline-variant/30"
+              >
+                <div class="flex items-center gap-2">
+                  <button
+                    class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors"
+                    title="إرفاق ملف"
+                  >
+                    <span class="material-symbols-outlined">attach_file</span>
+                  </button>
+                  <button
+                    class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors"
+                    title="إدخال صوتي"
+                  >
+                    <span class="material-symbols-outlined">mic</span>
+                  </button>
+                  <div class="w-px h-6 bg-outline-variant mx-1"></div>
+                  <div
+                    class="flex items-center gap-2 text-[10px] font-label-sm text-outline px-2"
+                  >
+                    <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+                    AI Model Ready
+                  </div>
+                </div>
+                <button
+                  class="bg-primary text-white px-6 py-2 rounded-xl font-arabic-body font-bold flex items-center gap-2 hover:bg-primary/90 transition-all active:scale-95"
+                >
+                  <span class="material-symbols-outlined mirror-rtl">send</span>
+                  <span>إرسال</span>
+                </button>
+              </div>
+            </div>
+            <p class="text-[10px] text-center mt-3 text-outline">
+              Lisan AI قد يرتكب أخطاء. يرجى مراجعة التحليلات اللغوية الدقيقة.
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+    <!-- Micro-interaction Scripts -->
+    <script>
+      // Tab switching logic (simple visualization)
+      document.querySelectorAll(".flex.border-b button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const parent = button.parentElement;
+          parent.querySelectorAll("button").forEach((btn) => {
+            btn.classList.remove(
+              "border-b-2",
+              "border-secondary",
+              "text-secondary",
+            );
+            btn.classList.add("text-outline");
+          });
+          button.classList.add(
+            "border-b-2",
+            "border-secondary",
+            "text-secondary",
+          );
+          button.classList.remove("text-outline");
+        });
+      });
+
+      // Simple send animation trigger
+      const sendBtn = document.querySelector("button.bg-primary");
+      const textarea = document.querySelector("textarea");
+
+      sendBtn.addEventListener("click", () => {
+        if (textarea.value.trim() !== "") {
+          console.log("Analyzing text:", textarea.value);
+          textarea.value = "";
+        }
+      });
+    </script>
+  </body>
+</html>
