@@ -57,6 +57,8 @@ export interface WordAnalysis {
   wordType: string;
   root: string;
   grammaticalParsing: string;
+  correction: string;
+  reason: string;
 }
 
 export type StructuredAIResponse = Record<string, WordAnalysis>;
@@ -75,3 +77,8 @@ export type ChatMessage =
   | ({
       role: "assistant";
     } & AIMessageData);
+
+export interface UploadedDocument {
+  name: string;
+  chunks: string[];
+}

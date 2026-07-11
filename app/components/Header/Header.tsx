@@ -13,12 +13,16 @@ interface HeaderProps {
   models: Model[];
   selectedModel: string;
   onModelChange: (modelId: string) => void;
+  language: string;
+  onLanguageChange: (language: string) => void;
 }
 
 export default function Header({
   models,
   selectedModel,
   onModelChange,
+  language,
+  onLanguageChange,
 }: HeaderProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -47,6 +51,16 @@ export default function Header({
               {model.name}
             </option>
           ))}
+        </select>
+
+        <select
+          value={language}
+          onChange={(e) => onLanguageChange(e.target.value)}
+          className="rounded-lg border bg-background px-4 py-2 text-sm outline-none focus:ring-2"
+        >
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
         </select>
       </div>
 
