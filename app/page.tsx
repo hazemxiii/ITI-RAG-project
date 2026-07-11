@@ -5,16 +5,95 @@ import Chat from "./components/Chat/Chat";
 import ChatInput from "./components/Chat/ChatInput";
 import { ChatMessage, UploadedDocument } from "./components/Chat/types";
 import Header from "./components/Header/Header";
-import { useState, Suspense } from "react";
+import { useState, Suspense, useEffect } from "react";
 import { FileText, X } from "lucide-react";
+import { useChatContext } from "./contexts/ChatContext";
 
 export default function HomePage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [uploadedDocs, setUploadedDocs] = useState<UploadedDocument[]>([]);
   const [language, setLanguage] = useState("ar");
   const [isCorrectionMode, setIsCorrectionMode] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isTemp, setIsTemp] = useState(false);
+  const [memory, setMemory] = useState("");
+  const { selectedChatId, setSelectedChatId, triggerRefresh } =
+    useChatContext();
+
+  useEffect(() => {
+    if (selectedChatId) {
+      loadChat(selectedChatId);
+    } else {
+      setMessages([]);
+    }
+  }, [selectedChatId]);
+
+  async function loadChat(chatId: string) {
+    try {
+      setIsLoading(true);
+      const response = await fetch(`/api/chats?id=${chatId}`);
+      const data = await response.json();
+
+      if (data.chat) {
+        const formattedMessages: ChatMessage[] = data.chat.messages
+          .map((msg: any) => {
+            if (msg.role === "user" && msg.userMessage) {
+              return {
+                role: "user",
+                id: msg.userMessage.id,
+                text: msg.userMessage.text,
+                attachments: msg.userMessage.attachments,
+                createdAt: new Date(msg.userMessage.createdAt),
+              };
+            } else if (msg.role === "assistant" && msg.aiMessage) {
+              return {
+                role: "assistant",
+                id: msg.aiMessage.id,
+                structured: msg.aiMessage.structured,
+                text: msg.aiMessage.text,
+                createdAt: new Date(msg.aiMessage.createdAt),
+              };
+            }
+            return null;
+          })
+          .filter(Boolean);
+
+        setMessages(formattedMessages);
+        setMemory(data.chat.memory || "");
+      }
+    } catch (error) {
+      console.error("Error loading chat:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  async function saveChat(messagesToSave: ChatMessage[]) {
+    try {
+      const response = await fetch("/api/chats", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ messages: messagesToSave, memory }),
+      });
+
+      const data = await response.json();
+      if (data.chat && data.chat._id) {
+        setSelectedChatId(data.chat._id);
+        triggerRefresh();
+      }
+    } catch (error) {
+      console.error("Error saving chat:", error);
+    }
+  }
 
   async function handleSend(text: string, files: File[]) {
+    // If starting a new chat, clear the selected chat ID
+    if (!selectedChatId) {
+      setSelectedChatId(null);
+    }
+
     // 1. Optimistic user message
     const userMessageId = crypto.randomUUID();
     const updatedMessages: ChatMessage[] = [
@@ -85,17 +164,25 @@ export default function HomePage() {
       language,
       isCorrectionMode,
       fileChunks: combinedChunks,
+      memory,
     });
 
-    setMessages((prev) => [
-      ...prev,
+    const finalMessages: ChatMessage[] = [
+      ...updatedMessages,
       {
         id: crypto.randomUUID(),
         role: "assistant",
         ...response,
         createdAt: new Date(),
       },
-    ]);
+    ];
+
+    setMessages(finalMessages);
+
+    // Save the chat to database
+    if (!isTemp) {
+      await saveChat(finalMessages);
+    }
   }
 
   const models = [
@@ -114,14 +201,32 @@ export default function HomePage() {
           onModelChange={setModel}
           language={language}
           onLanguageChange={setLanguage}
+          isTemp={isTemp}
+          onTempChange={setIsTemp}
         />
       </Suspense>
       <Chat messages={messages} />
 
+      {/* Memory/Notes Panel */}
+      <div className="mx-auto w-full max-w-5xl px-4 py-2">
+        <div className="rounded-xl border border-border bg-card/60 backdrop-blur-md p-3 shadow-lg">
+          <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+            ملاحظات الذاكرة (لتحسين التركيز)
+          </label>
+          <textarea
+            value={memory}
+            onChange={(e) => setMemory(e.target.value)}
+            placeholder="اكتب هنا ما تريد أن يتذكره الذكاء الاصطناعي، مثال: أعاني من صياغة الأفعال..."
+            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary resize-none transition-all"
+            rows={2}
+          />
+        </div>
+      </div>
+
       {/* Active Documents Panel */}
       {uploadedDocs.length > 0 && (
         <div className="mx-auto w-full max-w-5xl px-4 py-2">
-          <div className="flex flex-col gap-2 rounded-xl border border-border bg-background/60 backdrop-blur-md p-3 shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-200">
+          <div className="flex flex-col gap-2 rounded-xl border border-border bg-card/60 backdrop-blur-md p-3 shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-200">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -129,7 +234,7 @@ export default function HomePage() {
               </span>
               <button
                 onClick={() => setUploadedDocs([])}
-                className="text-xs text-destructive hover:underline"
+                className="text-xs text-red-400 hover:text-red-300 hover:underline transition-colors"
               >
                 مسح الكل
               </button>
@@ -138,10 +243,10 @@ export default function HomePage() {
               {uploadedDocs.map((doc, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-2 rounded-lg border bg-card/50 px-3 py-1.5 text-sm transition-all hover:bg-card hover:shadow-sm"
+                  className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 text-sm transition-all hover:bg-card hover:shadow-md hover:border-primary/30"
                 >
                   <FileText className="text-primary h-4 w-4 shrink-0" />
-                  <span className="truncate max-w-[200px] font-medium text-foreground">
+                  <span className="truncate max-w-[200px] font-medium text-white">
                     {doc.name}
                   </span>
                   <span className="text-xs text-muted-foreground shrink-0">
@@ -153,7 +258,7 @@ export default function HomePage() {
                         prev.filter((_, i) => i !== idx),
                       );
                     }}
-                    className="ml-1 rounded-full p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                    className="ml-1 rounded-full p-0.5 text-muted-foreground hover:bg-red-500/10 hover:text-red-400 transition-colors"
                   >
                     <X size={14} />
                   </button>

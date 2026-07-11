@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #091426;
-  --color-primary-container: #1e293b;
-  --color-secondary: #006a61;
-  --color-tertiary: #0a0054;
-  --color-background: #f7f9fb;
-  --color-surface: #f7f9fb;
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-primary-container: #1e1b4b;
+  --color-secondary: #8b5cf6;
+  --color-tertiary: #a855f7;
+  --color-background: #09090b;
+  --color-surface: #18181b;
+  --color-card: #27272a;
+  --color-border: #3f3f46;
+  --color-muted: #a1a1aa;
+  --color-muted-foreground: #71717a;
 
   --spacing-unit: 8px;
   --spacing-gutter: 24px;
@@ -14,14 +19,14 @@
   --spacing-margin-desktop: 40px;
   --spacing-container-max: 1440px;
 
-  --radius: 0.125rem;
-  --radius-lg: 0.25rem;
-  --radius-xl: 0.5rem;
-  --radius-full: 0.75rem;
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
 
-  --font-body-md: "IBM Plex Sans", sans-serif;
-  --font-body-lg: "IBM Plex Sans", sans-serif;
-  --font-headline-lg: "IBM Plex Sans", sans-serif;
+  --font-body-md: "Inter", sans-serif;
+  --font-body-lg: "Inter", sans-serif;
+  --font-headline-lg: "Inter", sans-serif;
   --font-label-sm: "JetBrains Mono", monospace;
 }
 
@@ -37,27 +42,40 @@
     "opsz" 24;
   vertical-align: middle;
 }
+
 .glass-panel {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(24, 24, 27, 0.8);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(63, 63, 70, 0.5);
 }
+
 .ai-border-gradient {
-  border-inline-start: 2px solid #006a61;
+  border-inline-start: 2px solid #6366f1;
 }
+
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #18181b;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #e0e3e5;
-  border-radius: 10px;
+  background: #3f3f46;
+  border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #75777d;
+  background: #52525b;
 }
+
 [dir="rtl"] .material-symbols-outlined.mirror-rtl {
   transform: scaleX(-1);
+}
+
+body {
+  background-color: #09090b;
+  color: #fafafa;
 }

@@ -18,8 +18,8 @@ export default function UserMessage({ message }: UserMessageProps) {
         )}
 
         {message.text && (
-          <div className="rounded-2xl rounded-br-md bg-primary px-5 py-3 text-primary-foreground">
-            <p className="whitespace-pre-wrap wrap-break-word">
+          <div className="rounded-2xl rounded-br-md bg-gradient-to-br from-primary to-secondary px-5 py-3 text-white shadow-lg shadow-primary/20">
+            <p className="whitespace-pre-wrap wrap-break-word font-medium">
               {message.text}
             </p>
           </div>

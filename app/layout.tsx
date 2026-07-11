@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Sidebar from "./components/SideBar/SideBar";
+import SidebarWithProvider from "./components/SideBar/SidebarWithProvider";
 import Header from "./components/Header/Header";
+import { ChatProvider } from "./contexts/ChatContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,22 +37,24 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <div className="flex h-screen w-full overflow-hidden">
-          <Sidebar />
+        <ChatProvider>
+          <div className="flex h-screen w-full overflow-hidden">
+            <SidebarWithProvider />
 
-          <main className="flex flex-1 flex-col">
-            <section className="flex-1 overflow-y-auto">
-              {children}
+            <main className="flex flex-1 flex-col">
+              <section className="flex-1 overflow-y-auto">
+                {children}
 
-              {/* <ChatArea /> */}
-              {/* <UserMessage /> */}
-              {/* <AIMessage /> */}
-              {/* <TypingIndicator /> */}
-            </section>
+                {/* <ChatArea /> */}
+                {/* <UserMessage /> */}
+                {/* <AIMessage /> */}
+                {/* <TypingIndicator /> */}
+              </section>
 
-            {/* <ChatInput /> */}
-          </main>
-        </div>
+              {/* <ChatInput /> */}
+            </main>
+          </div>
+        </ChatProvider>
       </body>
     </html>
   );

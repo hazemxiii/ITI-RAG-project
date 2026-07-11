@@ -1,5 +1,8 @@
 export interface Chat {
-  id: string;
-  title: string;
+  _id: string;
+  messages: any[];
+  createdAt: string;
+  updatedAt: string;
+  title?: string;
   active?: boolean;
 }

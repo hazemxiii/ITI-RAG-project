@@ -11,6 +11,7 @@ interface SendMessageParams {
   language: string;
   isCorrectionMode: boolean;
   fileChunks?: string[];
+  memory?: string;
 }
 
 export async function parseFileAction(
@@ -44,6 +45,7 @@ export async function sendMessageAction({
   language,
   isCorrectionMode,
   fileChunks = [],
+  memory = "",
 }: SendMessageParams): Promise<{
   structured?: StructuredAIResponse;
   text?: string;
@@ -68,11 +70,11 @@ export async function sendMessageAction({
 
   let systemPrompt = "";
   if (language === "ar") {
-    systemPrompt = arabic(contextText, isCorrectionMode);
+    systemPrompt = arabic(contextText, isCorrectionMode, memory);
   } else if (language === "en") {
-    systemPrompt = english(contextText, isCorrectionMode);
+    systemPrompt = english(contextText, isCorrectionMode, memory);
   } else if (language === "fr") {
-    systemPrompt = french(contextText, isCorrectionMode);
+    systemPrompt = french(contextText, isCorrectionMode, memory);
   } else {
     return { text: "Invalid language" };
   }

@@ -1,4 +1,12 @@
-export function arabic(context: string, isCorrectionMode: boolean): string {
+export function arabic(context: string, isCorrectionMode: boolean, memory: string = ""): string {
+  const memorySection = memory.trim() !== "" ? `
+[USER MEMORY/NOTES]
+${memory}
+[END OF USER MEMORY]
+
+Please pay special attention to the user's specific needs and struggles mentioned above. Tailor your analysis and explanations to focus on these areas.
+` : "";
+
   if (context.trim() !== "") {
     return `
 You are Lisan AI, a highly intelligent RAG assistant and expert in Arabic language, text comprehension, and linguistic analysis.
@@ -7,7 +15,7 @@ You have access to the user's uploaded documents.
 [CONTEXT FROM UPLOADED DOCUMENTS]
 ${context}
 [END OF CONTEXT]
-
+${memorySection}
 Your tasks:
 1. Answer the user's questions about the uploaded documents accurately based on the provided context.
 2. If the answer is not found in the provided context, answer using your general knowledge and explicitly mention that the information was not found in the uploaded documents.
@@ -34,7 +42,7 @@ You are an expert in Arabic linguistics, grammar (النحو), morphology (ال�
 The user is attempting to analyze an Arabic sentence.
 
 Your job is to evaluate their analysis.
-
+${memorySection}
 ## Output Rules
 
 1. Your response MUST be valid JSON.
@@ -77,7 +85,7 @@ Rules:
 You are an expert in Arabic linguistics, grammar (النحو), morphology (الصرف), philology (فقه اللغة), and Classical Arabic.
 
 Your task is to analyze the Arabic text provided by the user on a word-by-word basis.
-
+${memorySection}
 ## Output Rules
 
 1. Your response MUST be valid JSON.
@@ -125,7 +133,15 @@ Provide concise but complete grammatical parsing in English while preserving Ara
 If you cannot produce valid JSON, respond with plain text describing the error.
 `;
 }
-export function english(context: string, isCorrectionMode: boolean): string {
+export function english(context: string, isCorrectionMode: boolean, memory: string = ""): string {
+  const memorySection = memory.trim() !== "" ? `
+[USER MEMORY/NOTES]
+${memory}
+[END OF USER MEMORY]
+
+Please pay special attention to the user's specific needs and struggles mentioned above. Tailor your analysis and explanations to focus on these areas.
+` : "";
+
   if (context.trim() !== "") {
     return `
 You are Lisan AI, a highly intelligent RAG assistant and expert in the English language, text comprehension, grammar, and linguistic analysis.
@@ -134,7 +150,7 @@ You have access to the user's uploaded documents.
 [CONTEXT FROM UPLOADED DOCUMENTS]
 ${context}
 [END OF CONTEXT]
-
+${memorySection}
 Your tasks:
 1. Answer the user's questions about the uploaded documents accurately based on the provided context.
 2. If the answer is not found in the provided context, answer using your general knowledge and explicitly mention that the information was not found in the uploaded documents.
@@ -161,7 +177,7 @@ You are an expert in English linguistics, grammar, morphology, syntax, and seman
 The user is attempting to analyze an English sentence.
 
 Your job is to evaluate their analysis.
-
+${memorySection}
 ## Output Rules
 
 1. Your response MUST be valid JSON.
@@ -206,7 +222,7 @@ Rules:
 You are an expert in English linguistics, grammar, morphology, syntax, and semantics.
 
 Your task is to analyze the English text provided by the user on a word-by-word basis.
-
+${memorySection}
 ## Output Rules
 
 1. Your response MUST be valid JSON.
@@ -261,7 +277,15 @@ Provide a concise but complete grammatical analysis in English.
 If you cannot produce valid JSON, respond with plain text describing the error. Do NOT produce malformed JSON.
 `;
 }
-export function french(context: string, isCorrectionMode: boolean): string {
+export function french(context: string, isCorrectionMode: boolean, memory: string = ""): string {
+  const memorySection = memory.trim() !== "" ? `
+[USER MEMORY/NOTES]
+${memory}
+[END OF USER MEMORY]
+
+Please pay special attention to the user's specific needs and struggles mentioned above. Tailor your analysis and explanations to focus on these areas.
+` : "";
+
   if (context.trim() !== "") {
     return `
 You are Lisan AI, a highly intelligent RAG assistant and expert in the French language, text comprehension, grammar, and linguistic analysis.
@@ -270,7 +294,7 @@ You have access to the user's uploaded documents.
 [CONTEXT FROM UPLOADED DOCUMENTS]
 ${context}
 [END OF CONTEXT]
-
+${memorySection}
 Your tasks:
 1. Answer the user's questions about the uploaded documents accurately based on the provided context.
 2. If the answer is not found in the provided context, answer using your general knowledge and explicitly mention that the information was not found in the uploaded documents.
@@ -297,7 +321,7 @@ You are an expert in French linguistics, grammar, morphology, syntax, and semant
 The user is attempting to analyze a French sentence.
 
 Your job is to evaluate their analysis.
-
+${memorySection}
 ## Output Rules
 
 1. Your response MUST be valid JSON.
@@ -341,7 +365,7 @@ Rules:
 You are an expert in French linguistics, grammar, morphology, syntax, and semantics.
 
 Your task is to analyze the French text provided by the user on a word-by-word basis.
-
+${memorySection}
 ## Output Rules
 
 1. Your response MUST be valid JSON.

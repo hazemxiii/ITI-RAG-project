@@ -36,22 +36,22 @@ export default function ChatInput({
   }
 
   return (
-    <div className="border-t bg-background p-4 animate-in fade-in slide-in-from-bottom-3 duration-200">
-      <div className="mx-auto max-w-5xl rounded-2xl border shadow-sm transition-all focus-within:shadow-md">
+    <div className="border-t border-border bg-surface/80 backdrop-blur-xl p-4 animate-in fade-in slide-in-from-bottom-3 duration-200">
+      <div className="mx-auto max-w-5xl rounded-2xl border border-border bg-card/50 shadow-xl transition-all focus-within:shadow-2xl focus-within:border-primary/50">
         <textarea
           value={text}
           disabled={isPending}
           onChange={(e) => setText(e.target.value)}
           placeholder="اكتب رسالتك أو اسأل عن ملفاتك المرفوعة..."
-          className="min-h-[120px] w-full resize-none rounded-t-2xl bg-transparent p-4 outline-none text-foreground placeholder:text-muted-foreground"
+          className="min-h-[120px] w-full resize-none rounded-t-2xl bg-transparent p-4 outline-none text-white placeholder:text-muted-foreground"
         />
 
         {files.length > 0 && (
-          <div className="flex flex-wrap gap-2 px-4 pb-3 bg-muted/20 border-b border-border/20 animate-in fade-in duration-200">
+          <div className="flex flex-wrap gap-2 px-4 pb-3 bg-surface/50 border-b border-border animate-in fade-in duration-200">
             {files.map((file, idx) => (
               <span
                 key={idx}
-                className="flex items-center gap-1.5 rounded-lg border border-border/80 bg-background px-2.5 py-1.2 text-xs font-medium text-foreground shadow-sm transition-all hover:bg-muted"
+                className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.2 text-xs font-medium text-white shadow-sm transition-all hover:bg-card/80 hover:border-primary/30"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                 <span className="truncate max-w-[150px]">{file.name}</span>
@@ -63,7 +63,7 @@ export default function ChatInput({
                   onClick={() =>
                     setFiles((prev) => prev.filter((_, i) => i !== idx))
                   }
-                  className="rounded-full p-0.5 hover:bg-muted-foreground/20 text-muted-foreground hover:text-foreground transition-colors"
+                  className="rounded-full p-0.5 hover:bg-red-500/10 text-muted-foreground hover:text-red-400 transition-colors"
                 >
                   <X size={12} />
                 </button>
@@ -72,7 +72,7 @@ export default function ChatInput({
           </div>
         )}
 
-        <div className="flex items-center justify-between border-t p-3 bg-card/30">
+        <div className="flex items-center justify-between border-t border-border p-3 bg-surface/50">
           <div>
             <input
               ref={inputRef}
@@ -85,7 +85,7 @@ export default function ChatInput({
 
             <button
               onClick={() => inputRef.current?.click()}
-              className="rounded p-2 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+              className="rounded-lg p-2 hover:bg-card text-muted-foreground hover:text-white transition-colors"
               title="إرفاق ملفات PDF أو TEXT للبحث"
             >
               <Paperclip size={18} />
@@ -94,8 +94,8 @@ export default function ChatInput({
           <div className="flex gap-2">
             <button
               onClick={() => setIsCorrectionMode(!isCorrectionMode)}
-              className={`rounded p-2 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors  ${
-                isCorrectionMode && "bg-primary text-primary-foreground"
+              className={`rounded-lg p-2 hover:bg-card text-muted-foreground hover:text-white transition-colors ${
+                isCorrectionMode && "bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/20"
               }`}
             >
               Correction
@@ -103,7 +103,7 @@ export default function ChatInput({
             <button
               disabled={isPending}
               onClick={handleSubmit}
-              className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground disabled:opacity-50 hover:opacity-95 shadow-sm transition-all cursor-pointer"
+              className="flex items-center gap-2 rounded-lg bg-gradient-to-r from-primary to-secondary px-4 py-2 text-white disabled:opacity-50 hover:shadow-lg hover:shadow-primary/25 transition-all cursor-pointer font-medium"
             >
               <Send size={16} />
 
