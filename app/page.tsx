@@ -3,11 +3,14 @@
 import { parseFileAction, sendMessageAction } from "./components/Chat/actions";
 import Chat from "./components/Chat/Chat";
 import ChatInput from "./components/Chat/ChatInput";
+import ModelComparison from "./components/Chat/ModelComparison";
 import { ChatMessage, UploadedDocument } from "./components/Chat/types";
 import Header from "./components/Header/Header";
 import { useState, Suspense, useEffect } from "react";
 import { FileText, X } from "lucide-react";
 import { useChatContext } from "./contexts/ChatContext";
+import { useAuth } from "./contexts/AuthContext";
+import { useRouter } from "next/navigation";
 
 export default function HomePage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -16,7 +19,33 @@ export default function HomePage() {
   const [isCorrectionMode, setIsCorrectionMode] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isTemp, setIsTemp] = useState(false);
+  const [isComparisonMode, setIsComparisonMode] = useState(false);
+  const [comparisonResult, setComparisonResult] = useState<any>(null);
   const [memory, setMemory] = useState("");
+  const { user, isLoading: authLoading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!authLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, authLoading, router]);
+
+  useEffect(() => {
+    loadSettings();
+  }, []);
+
+  async function loadSettings() {
+    try {
+      const response = await fetch('/api/settings');
+      const data = await response.json();
+      if (data.settings) {
+        setMemory(data.settings.memory || '');
+      }
+    } catch (error) {
+      console.error('Error loading settings:', error);
+    }
+  }
   const { selectedChatId, setSelectedChatId, triggerRefresh } =
     useChatContext();
 
@@ -59,7 +88,6 @@ export default function HomePage() {
           .filter(Boolean);
 
         setMessages(formattedMessages);
-        setMemory(data.chat.memory || "");
       }
     } catch (error) {
       console.error("Error loading chat:", error);
@@ -75,7 +103,7 @@ export default function HomePage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ messages: messagesToSave, memory }),
+        body: JSON.stringify({ messages: messagesToSave }),
       });
 
       const data = await response.json();
@@ -165,29 +193,35 @@ export default function HomePage() {
       isCorrectionMode,
       fileChunks: combinedChunks,
       memory,
+      comparisonMode: isComparisonMode,
     });
 
-    const finalMessages: ChatMessage[] = [
-      ...updatedMessages,
-      {
-        id: crypto.randomUUID(),
-        role: "assistant",
-        ...response,
-        createdAt: new Date(),
-      },
-    ];
+    // Handle comparison mode
+    if (response.comparison) {
+      setComparisonResult(response.comparison);
+      setMessages(updatedMessages);
+    } else {
+      const finalMessages: ChatMessage[] = [
+        ...updatedMessages,
+        {
+          id: crypto.randomUUID(),
+          role: "assistant",
+          ...response,
+          createdAt: new Date(),
+        },
+      ];
+      setMessages(finalMessages);
 
-    setMessages(finalMessages);
-
-    // Save the chat to database
-    if (!isTemp) {
-      await saveChat(finalMessages);
+      // Save the chat to database
+      if (!isTemp) {
+        await saveChat(finalMessages);
+      }
     }
   }
 
   const models = [
     { id: "deepseek.v3.2", name: "DeepSeek" },
-    { id: "anthropic.claude-opus-4-7", name: "Anthropic Claude Opus" },
+    { id: "openai.gpt-oss-120b-1:0", name: "Anthropic Claude Opus" },
   ];
 
   const [model, setModel] = useState(models[0].id);
@@ -203,25 +237,38 @@ export default function HomePage() {
           onLanguageChange={setLanguage}
           isTemp={isTemp}
           onTempChange={setIsTemp}
+          isComparisonMode={isComparisonMode}
+          onComparisonModeChange={setIsComparisonMode}
         />
       </Suspense>
       <Chat messages={messages} />
 
-      {/* Memory/Notes Panel */}
-      <div className="mx-auto w-full max-w-5xl px-4 py-2">
-        <div className="rounded-xl border border-border bg-card/60 backdrop-blur-md p-3 shadow-lg">
-          <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-            ملاحظات الذاكرة (لتحسين التركيز)
-          </label>
-          <textarea
-            value={memory}
-            onChange={(e) => setMemory(e.target.value)}
-            placeholder="اكتب هنا ما تريد أن يتذكره الذكاء الاصطناعي، مثال: أعاني من صياغة الأفعال..."
-            className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary resize-none transition-all"
-            rows={2}
+      {/* Model Comparison UI */}
+      {comparisonResult && (
+        <div className="mx-auto w-full max-w-5xl px-4 py-4">
+          <ModelComparison
+            comparison={comparisonResult}
+            onSelect={(modelName, selectedData) => {
+              const finalMessages: ChatMessage[] = [
+                ...messages,
+                {
+                  id: crypto.randomUUID(),
+                  role: "assistant",
+                  ...(selectedData.structured ? { structured: selectedData.structured } : { text: selectedData.text }),
+                  createdAt: new Date(),
+                },
+              ];
+              setMessages(finalMessages);
+              setComparisonResult(null);
+              
+              if (!isTemp) {
+                saveChat(finalMessages);
+              }
+            }}
           />
         </div>
-      </div>
+      )}
+
 
       {/* Active Documents Panel */}
       {uploadedDocs.length > 0 && (

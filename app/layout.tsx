@@ -4,6 +4,7 @@ import "./globals.css";
 import SidebarWithProvider from "./components/SideBar/SidebarWithProvider";
 import Header from "./components/Header/Header";
 import { ChatProvider } from "./contexts/ChatContext";
+import { AuthProvider } from "./contexts/AuthContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,24 +38,26 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <ChatProvider>
-          <div className="flex h-screen w-full overflow-hidden">
-            <SidebarWithProvider />
+        <AuthProvider>
+          <ChatProvider>
+            <div className="flex h-screen w-full overflow-hidden">
+              <SidebarWithProvider />
 
-            <main className="flex flex-1 flex-col">
-              <section className="flex-1 overflow-y-auto">
-                {children}
+              <main className="flex flex-1 flex-col">
+                <section className="flex-1 overflow-y-auto">
+                  {children}
 
-                {/* <ChatArea /> */}
-                {/* <UserMessage /> */}
-                {/* <AIMessage /> */}
-                {/* <TypingIndicator /> */}
-              </section>
+                  {/* <ChatArea /> */}
+                  {/* <UserMessage /> */}
+                  {/* <AIMessage /> */}
+                  {/* <TypingIndicator /> */}
+                </section>
 
-              {/* <ChatInput /> */}
-            </main>
-          </div>
-        </ChatProvider>
+                {/* <ChatInput /> */}
+              </main>
+            </div>
+          </ChatProvider>
+        </AuthProvider>
       </body>
     </html>
   );

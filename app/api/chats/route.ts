@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     await connectDB();
     
     const body = await request.json();
-    const { messages, memory } = body;
+    const { messages } = body;
     
     if (!messages || !Array.isArray(messages)) {
       return NextResponse.json({ error: 'Invalid messages data' }, { status: 400 });
@@ -55,7 +55,6 @@ export async function POST(request: NextRequest) {
 
     const chat = await Chat.create({
       messages: formattedMessages,
-      memory: memory || '',
     });
 
     return NextResponse.json({ chat });
